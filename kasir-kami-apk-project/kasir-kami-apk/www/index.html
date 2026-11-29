@@ -330,6 +330,71 @@
             }
             .no-print { display: none !important; }
         }
+    
+        /* ===== PERBAIKAN UI/UX MOBILE (layar < 768px) ===== */
+        @media (max-width: 767px) {
+            html, body { overflow-x: hidden; }
+            header { padding: 8px 12px !important; gap: 8px !important; }
+            header > div:first-child { min-width: 0; flex: 1 1 0%; gap: 8px !important; max-width: none !important; }
+            header > div:last-child { flex: 0 0 auto; gap: 6px !important; }
+            #offline-status-text { display: none; }
+            #offline-status-pill { padding: 11px !important; gap: 0 !important; }
+            #pos-search-bar { min-width: 0; }
+            #pos-search-bar > div.relative { min-width: 0; }
+            #search-input { min-width: 0; font-size: 14px; padding-left: 10px !important; padding-right: 4px !important; }
+            #pos-search-bar button[onclick^="refreshCatalog"] { padding: 8px 10px !important; }
+            #pos-search-bar button[onclick^="refreshCatalog"] span { display: none; }
+            header > div:last-child > div[onclick] { padding: 3px !important; }
+            header > div:last-child > button { padding: 9px !important; }
+
+            #view-pos { padding: 8px 12px 0 12px !important; gap: 0 !important; }
+            #view-pos > section > div:nth-child(1) {
+                flex-direction: row !important; align-items: center !important;
+                justify-content: space-between !important; margin-bottom: 8px !important;
+            }
+            #view-pos > section > div:nth-child(1) h1 { font-size: 18px !important; line-height: 1.2; }
+            #view-pos > section > div:nth-child(1) h1 + div { display: none; }
+            #btn-refresh-catalog { display: none !important; }
+            #view-pos > section > div:nth-child(1) button[onclick^="openCustomItem"] { padding: 8px 12px !important; }
+
+            #view-pos > section > div:nth-child(2) {
+                flex-direction: column !important; flex-wrap: nowrap !important;
+                align-items: stretch !important; gap: 8px !important; margin-bottom: 8px !important;
+            }
+            #view-pos > section > div:nth-child(2) > div {
+                display: flex; flex-wrap: nowrap !important; overflow-x: auto;
+                margin: 0 -12px; padding: 0 12px 2px 12px; width: auto;
+                scrollbar-width: none; -webkit-overflow-scrolling: touch;
+            }
+            #view-pos > section > div:nth-child(2) > div::-webkit-scrollbar { display: none; }
+            #view-pos > section > div:nth-child(2) > div > * { flex: 0 0 auto !important; }
+            .cat-pill-btn { padding: 7px 14px !important; }
+            .catalog-select, .catalog-control-bar { height: 34px; padding-top: 0 !important; padding-bottom: 0 !important; }
+
+            #catalog-result-summary { font-size: 11px !important; }
+            #view-pos > section > div:nth-child(4) { margin-bottom: 6px !important; }
+
+            #view-pos > section > div:last-child { padding-right: 0 !important; padding-bottom: 150px !important; padding-left: 1px; padding-right: 1px; }
+            #product-grid { gap: 8px !important; }
+            .product-card-shappp { padding: 8px !important; gap: 6px !important; border-radius: 14px !important; }
+            .product-thumb-box { height: 64px !important; margin-bottom: 6px !important; border-radius: 10px !important; }
+            .product-thumb-box svg { height: 52px !important; width: auto !important; max-width: 100%; }
+            .product-thumb-box > span { font-size: 9px !important; padding: 1px 6px !important; top: 5px !important; }
+            .product-thumb-box > span.left-2 { left: 5px !important; right: auto !important; }
+            .product-thumb-box > span.right-2 { right: 5px !important; left: auto !important; }
+            .product-card-shappp h3 { font-size: 12.5px !important; min-height: 2.1rem !important; }
+            .product-card-shappp h3 + div { display: none; }
+            .product-card-shappp h3 ~ div { margin-top: 4px !important; padding-top: 4px !important; }
+            .product-card-shappp .add-cart-reveal { padding: 7px 8px !important; border-radius: 10px !important; }
+
+            #toast-container { top: auto !important; bottom: 140px !important; left: 12px !important; right: 12px !important; display: flex; flex-direction: column; align-items: center; }
+            #toast-container > * { max-width: 100%; }
+            #cart-panel { bottom: 55px !important; transition: transform 0.3s ease-in-out, visibility 0s linear 0.3s; }
+            #cart-panel.translate-y-full { visibility: hidden; }
+            #cart-panel:not(.translate-y-full) { visibility: visible; transition-delay: 0s; }
+            #mobile-cart-bar { left: 12px !important; right: 12px !important; bottom: 76px !important; padding: 8px 10px !important; }
+            #mobile-cart-bar .text-base { font-size: 15px !important; }
+        }
     </style>
 </head>
 <body class="h-screen flex overflow-hidden select-none text-slate-800">
@@ -380,7 +445,7 @@
     <!-- ===================================================================== -->
     <!-- LEFT NAVIGATION SIDEBAR                                               -->
     <!-- ===================================================================== -->
-    <aside id="left-sidebar" class="fixed inset-y-0 left-0 z-40 w-56 md:my-3 md:ml-3 md:rounded-[28px] sidebar-bg border-r md:border border-[#e0ebe4] shadow-sm flex flex-col justify-between transform -translate-x-full md:static md:translate-x-0 shrink-0 relative">
+    <aside id="left-sidebar" class="fixed inset-y-0 left-0 z-40 w-56 md:my-3 md:ml-3 md:rounded-[28px] sidebar-bg border-r md:border border-[#e0ebe4] shadow-sm flex flex-col justify-between transform -translate-x-full md:static md:translate-x-0 shrink-0">
         <div>
             <div class="sidebar-header-row h-16 px-4 pt-2 flex items-center justify-between relative">
                 <div class="flex items-center gap-2.5">
@@ -2357,6 +2422,7 @@
         window.addEventListener('DOMContentLoaded', async () => {
             registerOfflineServiceWorker();
             updateNetworkStatusIndicator();
+            (function () { const si = document.getElementById('search-input'); if (si && window.innerWidth < 640) si.placeholder = 'Cari layanan'; })();
             await migrateLegacyStorageToIndexedDB();
             await ensurePinHashes();
             try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
