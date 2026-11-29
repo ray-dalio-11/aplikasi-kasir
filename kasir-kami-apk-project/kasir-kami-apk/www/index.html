@@ -1619,6 +1619,8 @@
                         </div>
                     </div>
 
+                    <div id="restore-defaults-bar" class="hidden mb-3 items-center justify-between gap-3 p-3 rounded-xl text-xs" style="background:#fffbeb;border:1px solid #fde68a;color:#92400e"></div>
+
                     <div id="product-manager-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
                 </div>
             </div>
@@ -2155,6 +2157,7 @@
 
         let productImageOverrides = safeLoad('copyprint_product_images', {});
         let userAddedCatalogItems = safeLoad('copyprint_custom_catalog', []);
+        let deletedDefaultIds = safeLoad('copyprint_deleted_defaults', []);
         let inventoryLedger = safeLoad('copyprint_inventory_v2', {});
         let operationalExpenses = safeLoad('copyprint_expenses_v2', []);
         let transactions = safeLoad('copyprint_transactions', []);
@@ -2311,7 +2314,7 @@
         function rebuildCatalogData() {
             const merged = [
                 ...userAddedCatalogItems.map(item => ({ ...item, isUserCreated: true })),
-                ...defaultCatalogData.map(item => ({ ...item, isUserCreated: false }))
+                ...defaultCatalogData.filter(item => !deletedDefaultIds.includes(item.id)).map(item => ({ ...item, isUserCreated: false }))
             ];
             let hasNewLedgerEntry = false;
             catalogData = merged.map(item => {
@@ -2946,6 +2949,7 @@
                 inventoryLedger,
                 operationalExpenses,
                 userAddedCatalogItems,
+                deletedDefaultIds,
                 productImageOverrides,
                 auditLog
             };
@@ -2977,6 +2981,7 @@
                     if (parsed.inventoryLedger) inventoryLedger = parsed.inventoryLedger;
                     if (parsed.operationalExpenses) operationalExpenses = parsed.operationalExpenses;
                     if (parsed.userAddedCatalogItems) userAddedCatalogItems = parsed.userAddedCatalogItems;
+                    if (Array.isArray(parsed.deletedDefaultIds)) { deletedDefaultIds = parsed.deletedDefaultIds; idbPutKV('copyprint_deleted_defaults', deletedDefaultIds); }
                     if (parsed.productImageOverrides) productImageOverrides = parsed.productImageOverrides;
                     if (parsed.storeSettings) {
                         const incoming = { ...parsed.storeSettings };
@@ -3739,16 +3744,77 @@
         }
 
         function deleteUserCatalogProduct(productId) {
-            userAddedCatalogItems = userAddedCatalogItems.filter(item => item.id !== productId);
-            delete productImageOverrides[productId];
-            delete inventoryLedger[productId];
-            idbPutKV('copyprint_custom_catalog', userAddedCatalogItems);
-            idbPutKV('copyprint_product_images', productImageOverrides);
-            idbPutKV('copyprint_inventory_v2', inventoryLedger);
+            if (currentAuthRole !== 'owner') {
+                showToast('Hanya Owner yang dapat menghapus produk.', 'error');
+                return;
+            }
+            const item = catalogData.find(c => c.id === productId);
+            if (!item) return;
+            const note = item.isUserCreated
+                ? 'Produk buatan sendiri akan dihapus permanen.'
+                : 'Produk bawaan akan disembunyikan dan bisa dipulihkan lagi nanti.';
+            if (!window.confirm(`Hapus produk "${item.name}"?\n\n${note}\nRiwayat transaksi lama tidak ikut terhapus.`)) return;
+
+            if (item.isUserCreated) {
+                userAddedCatalogItems = userAddedCatalogItems.filter(c => c.id !== productId);
+                delete productImageOverrides[productId];
+                delete inventoryLedger[productId];
+                idbPutKV('copyprint_custom_catalog', userAddedCatalogItems);
+                idbPutKV('copyprint_product_images', productImageOverrides);
+                idbPutKV('copyprint_inventory_v2', inventoryLedger);
+            } else {
+                if (!deletedDefaultIds.includes(productId)) deletedDefaultIds.push(productId);
+                idbPutKV('copyprint_deleted_defaults', deletedDefaultIds);
+            }
+
+            // Buang dari keranjang jika sedang ada di sana
+            if (Array.isArray(cart) && cart.some(c => c.id === productId)) {
+                cart = cart.filter(c => c.id !== productId);
+                updateCartUI();
+            }
+
+            logAudit('HAPUS_PRODUK', item.name);
             rebuildCatalogData();
             renderCatalog();
             renderProductManagerList();
-            showToast('Produk dihapus dari katalog');
+            showToast(`Produk "${item.name}" dihapus`);
+        }
+
+        function deleteAllDefaultProducts() {
+            if (currentAuthRole !== 'owner') {
+                showToast('Hanya Owner yang dapat menghapus produk.', 'error');
+                return;
+            }
+            const defaults = catalogData.filter(c => !c.isUserCreated);
+            if (defaults.length === 0) return;
+            if (!window.confirm(`Hapus SEMUA ${defaults.length} produk bawaan dari katalog?\n\nProduk buatan sendiri tidak ikut terhapus. Riwayat transaksi lama tetap aman.`)) return;
+            defaults.forEach(d => { if (!deletedDefaultIds.includes(d.id)) deletedDefaultIds.push(d.id); });
+            idbPutKV('copyprint_deleted_defaults', deletedDefaultIds);
+            if (Array.isArray(cart) && cart.some(c => deletedDefaultIds.includes(c.id))) {
+                cart = cart.filter(c => !deletedDefaultIds.includes(c.id));
+                updateCartUI();
+            }
+            logAudit('HAPUS_SEMUA_BAWAAN', `${defaults.length} produk`);
+            rebuildCatalogData();
+            renderCatalog();
+            renderProductManagerList();
+            showToast(`${defaults.length} produk bawaan dihapus`);
+        }
+
+        function restoreDeletedDefaultProducts() {
+            if (currentAuthRole !== 'owner') {
+                showToast('Hanya Owner yang dapat memulihkan produk.', 'error');
+                return;
+            }
+            if (deletedDefaultIds.length === 0) return;
+            const n = deletedDefaultIds.length;
+            deletedDefaultIds = [];
+            idbPutKV('copyprint_deleted_defaults', deletedDefaultIds);
+            logAudit('PULIHKAN_PRODUK', `${n} produk bawaan`);
+            rebuildCatalogData();
+            renderCatalog();
+            renderProductManagerList();
+            showToast(`${n} produk bawaan dipulihkan`);
         }
 
         function renderProductManagerList() {
@@ -3757,6 +3823,20 @@
             const query = (document.getElementById('manage-prod-search')?.value || '').trim().toLowerCase();
             const list = catalogData.filter(item => !query || item.name.toLowerCase().includes(query) || item.category.toLowerCase().includes(query));
             if (document.getElementById('manage-prod-count')) document.getElementById('manage-prod-count').textContent = list.length;
+            const restoreBar = document.getElementById('restore-defaults-bar');
+            if (restoreBar) {
+                const visibleDefaults = catalogData.filter(c => !c.isUserCreated).length;
+                const hiddenCount = deletedDefaultIds.length;
+                restoreBar.classList.remove('hidden');
+                restoreBar.style.display = (visibleDefaults === 0 && hiddenCount === 0) ? 'none' : 'flex';
+                restoreBar.style.flexWrap = 'wrap';
+                restoreBar.innerHTML = `
+                    <span>Produk bawaan: ${visibleDefaults} tampil${hiddenCount ? `, ${hiddenCount} dihapus` : ''}</span>
+                    <span style="display:flex;gap:6px;flex-wrap:wrap">
+                        ${visibleDefaults > 0 ? `<button type="button" onclick="deleteAllDefaultProducts()" class="px-3 py-1.5 rounded-lg font-semibold" style="background:#e11d48;color:#fff">Hapus semua bawaan</button>` : ''}
+                        ${hiddenCount > 0 ? `<button type="button" onclick="restoreDeletedDefaultProducts()" class="px-3 py-1.5 rounded-lg font-semibold" style="background:#d97706;color:#fff">Pulihkan</button>` : ''}
+                    </span>`;
+            }
 
             grid.innerHTML = list.map(item => {
                 const safeId = escapeHTML(item.id);
@@ -3787,12 +3867,10 @@
                                     <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                                 </button>
                             ` : ''}
-                            ${item.isUserCreated ? `
-                                <button type="button" onclick="deleteUserCatalogProduct('${safeId}')" title="Hapus Produk"
-                                    class="p-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-rose-600 transition">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                </button>
-                            ` : ''}
+                            <button type="button" onclick="deleteUserCatalogProduct('${safeId}')" title="Hapus Produk"
+                                class="p-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-rose-600 transition">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
                         </div>
                     </div>
                 `;
