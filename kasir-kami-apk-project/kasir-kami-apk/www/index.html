@@ -395,6 +395,111 @@
             #mobile-cart-bar { left: 12px !important; right: 12px !important; bottom: 76px !important; padding: 8px 10px !important; }
             #mobile-cart-bar .text-base { font-size: 15px !important; }
         }
+    
+        /* ===== HALAMAN LOGIN BARU & KOMPONEN FITUR BARU ===== */
+        #auth-lock-screen.kk-auth {
+            position: fixed; inset: 0; z-index: 50; overflow-y: auto; padding: 16px;
+            display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(1200px 600px at 10% -10%, #c9efd6 0%, transparent 60%),
+                        radial-gradient(900px 500px at 110% 110%, #bfe6cf 0%, transparent 55%),
+                        linear-gradient(160deg, #eef7f1 0%, #dff0e6 100%);
+        }
+        #auth-lock-screen.kk-auth.hidden { display: none !important; }
+        .kk-auth-card {
+            width: 100%; max-width: 400px; padding: 22px 22px 18px; border-radius: 28px;
+            background: rgba(255,255,255,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,.9); box-shadow: 0 24px 60px -20px rgba(11,110,49,.35), 0 2px 8px rgba(15,23,42,.06);
+            animation: kkRise .5s cubic-bezier(.22,1,.36,1) both;
+        }
+        @keyframes kkRise { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+        @keyframes kkShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+        .kk-auth-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .kk-auth-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .kk-auth-brand h2 { font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.15; letter-spacing: -.01em; }
+        .kk-auth-brand p { font-size: 11px; color: #64748b; margin-top: 2px; }
+        .kk-auth-clock { text-align: right; font-variant-numeric: tabular-nums; }
+        .kk-auth-clock b { display: block; font-size: 18px; font-weight: 800; color: #0f172a; }
+        .kk-auth-clock span { font-size: 10.5px; color: #64748b; }
+        .kk-auth-greet { font-size: 20px; font-weight: 800; color: #0f172a; letter-spacing: -.02em; }
+        .kk-auth-sub { font-size: 12px; color: #64748b; margin: 2px 0 14px; }
+        .kk-role-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; background: #eaf3ed; border-radius: 16px; margin-bottom: 16px; }
+        .kk-role-btn { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 8px; border-radius: 12px; border: 0; background: transparent; font-size: 12.5px; font-weight: 700; color: #5b6b63; cursor: pointer; transition: all .2s ease; }
+        .kk-role-btn.active { background: #fff; color: #0b6e31; box-shadow: 0 2px 8px rgba(11,110,49,.16); }
+        .kk-pin-dots { display: flex; justify-content: center; gap: 12px; margin: 4px 0 8px; }
+        .kk-pin-dots.shake { animation: kkShake .45s ease; }
+        .kk-pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #b9d3c3; background: transparent; transition: all .15s ease; }
+        .kk-pin-dot.on { background: #0b6e31; border-color: #0b6e31; transform: scale(1.12); }
+        .kk-auth-error { margin: 6px 0 4px; text-align: center; font-size: 12px; font-weight: 700; color: #be123c; background: #fff1f2; border: 1px solid #fecdd3; padding: 8px 10px; border-radius: 12px; }
+        .kk-auth-error.hidden { display: none !important; }
+        .kk-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px auto 14px; max-width: 290px; }
+        .kk-key { height: 58px; border-radius: 18px; border: 1px solid #dbe9e0; background: #fff; font-size: 22px; font-weight: 700; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .08s ease, background .15s ease; -webkit-tap-highlight-color: transparent; }
+        .kk-key:active { transform: scale(.94); background: #dff3e6; }
+        .kk-key.alt { background: #f1f6f3; color: #475569; font-size: 14px; }
+        .kk-key.go { background: #0b6e31; border-color: #0b6e31; color: #fff; }
+        .kk-key.go:active { background: #085525; }
+        .kk-auth-hint { text-align: center; font-size: 11px; color: #7a8b82; line-height: 1.5; }
+        .kk-auth-foot { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; font-size: 10.5px; color: #8a9a92; }
+        .kk-auth-foot i { width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block; }
+        @media (max-height: 700px) { .kk-key { height: 50px; font-size: 20px; } .kk-keypad { gap: 8px; margin: 8px auto 10px; } .kk-auth-card { padding: 16px 18px 14px; } .kk-auth-sub { margin-bottom: 10px; } }
+        body.dark-theme #auth-lock-screen.kk-auth { background: linear-gradient(160deg, #0b1511 0%, #10201a 100%); }
+        body.dark-theme .kk-auth-card { background: rgba(18,32,26,.9); border-color: #1e352b; }
+        body.dark-theme .kk-auth-brand h2, body.dark-theme .kk-auth-greet, body.dark-theme .kk-auth-clock b { color: #f1f5f9; }
+        body.dark-theme .kk-role-seg { background: #14261e; }
+        body.dark-theme .kk-role-btn.active { background: #1b3328; color: #6ee7a0; }
+        body.dark-theme .kk-key { background: #14261e; border-color: #1e352b; color: #f1f5f9; }
+        body.dark-theme .kk-key.alt { background: #0f1d17; color: #94a3b8; }
+        body.dark-theme .kk-key.go { background: #0b6e31; color: #fff; }
+
+        .kk-hover-green:hover { background: #dff3e6 !important; color: #0b6e31 !important; }
+        .kk-modal { position: fixed; inset: 0; z-index: 60; display: none; align-items: flex-end; justify-content: center; background: rgba(15,23,42,.5); backdrop-filter: blur(3px); }
+        .kk-modal.open { display: flex; }
+        .kk-modal-card { width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: #fff; border-radius: 24px 24px 0 0; padding: 18px 18px 22px; animation: kkSheet .3s cubic-bezier(.22,1,.36,1) both; }
+        @keyframes kkSheet { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+        @media (min-width: 640px) { .kk-modal { align-items: center; } .kk-modal-card { border-radius: 24px; } }
+        .kk-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+        .kk-modal-head h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+        .kk-modal-head p { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+        .kk-x { border: 0; background: #f1f5f3; width: 32px; height: 32px; border-radius: 10px; cursor: pointer; color: #475569; font-size: 16px; line-height: 1; }
+        .kk-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .kk-stat { background: #f4f9f6; border: 1px solid #e2ece6; border-radius: 14px; padding: 10px 12px; }
+        .kk-stat span { display: block; font-size: 10.5px; color: #64748b; }
+        .kk-stat b { display: block; font-size: 15px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+        .kk-stat.accent { background: #0b6e31; border-color: #0b6e31; } .kk-stat.accent span { color: #bfe9cd; } .kk-stat.accent b { color: #fff; }
+        .kk-sec-title { font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #6b7c73; margin: 14px 0 6px; }
+        .kk-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; padding: 6px 0; border-bottom: 1px dashed #e2ece6; color: #334155; }
+        .kk-row b { color: #0f172a; font-variant-numeric: tabular-nums; }
+        .kk-field { width: 100%; padding: 10px 12px; border: 1px solid #d6e4dc; border-radius: 12px; font-size: 14px; font-weight: 700; color: #0f172a; background: #fafdfb; }
+        .kk-field:focus { outline: none; border-color: #0b6e31; }
+        .kk-label { display: block; font-size: 11.5px; font-weight: 700; color: #475569; margin: 10px 0 4px; }
+        .kk-diff { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 800; text-align: center; }
+        .kk-diff.ok { background: #dcfce7; color: #166534; } .kk-diff.minus { background: #ffe4e6; color: #be123c; } .kk-diff.plus { background: #fef3c7; color: #92400e; } .kk-diff.idle { background: #f1f5f9; color: #64748b; }
+        .kk-actions { display: flex; gap: 8px; margin-top: 14px; }
+        .kk-btn { flex: 1; padding: 12px; border-radius: 14px; border: 0; font-weight: 800; font-size: 13px; cursor: pointer; }
+        .kk-btn.primary { background: #0b6e31; color: #fff; } .kk-btn.ghost { background: #eaf3ed; color: #0b6e31; } .kk-btn.danger { background: #fff1f2; color: #be123c; }
+        .kk-held-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border: 1px solid #e2ece6; border-radius: 16px; margin-bottom: 8px; background: #fafdfb; }
+        .kk-held-item h4 { font-size: 13px; font-weight: 800; color: #0f172a; }
+        .kk-held-item p { font-size: 11px; color: #64748b; margin-top: 2px; }
+        .kk-mini { border: 0; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
+        .kk-empty { text-align: center; padding: 26px 10px; color: #94a3b8; font-size: 12.5px; }
+        .kk-chipbtn { position: relative; border: 1px solid #cde3d5; background: #fff; color: #0b6e31; border-radius: 10px; padding: 6px 9px; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+        .kk-chipbtn .kk-badge { background: #0b6e31; color: #fff; border-radius: 999px; font-size: 10px; padding: 0 6px; min-width: 16px; text-align: center; }
+        .kk-chipbtn .kk-badge.zero { display: none; }
+        body.dark-theme .kk-modal-card { background: #12201a; }
+        body.dark-theme .kk-modal-head h3, body.dark-theme .kk-stat b, body.dark-theme .kk-row b, body.dark-theme .kk-held-item h4 { color: #f1f5f9; }
+        body.dark-theme .kk-stat, body.dark-theme .kk-held-item { background: #172a21; border-color: #1e352b; }
+        body.dark-theme .kk-row { color: #cbd5e1; border-color: #1e352b; }
+        body.dark-theme .kk-field { background: #172a21; border-color: #1e352b; color: #f1f5f9; }
+        body.dark-theme .kk-x { background: #1b3328; color: #cbd5e1; }
+        body.dark-theme .kk-chipbtn { background: #14261e; border-color: #1e352b; color: #6ee7a0; }
+    
+        @media (max-width: 767px) {
+            #cart-panel > div:first-child { padding: 12px !important; gap: 6px; }
+            #cart-panel h2 + p { display: none; }
+            #cart-header-icon { display: none !important; }
+            #cart-panel > div:first-child button[onclick="clearCart()"] span { display: none; }
+            #cart-panel > div:first-child button[onclick="clearCart()"] { padding: 8px !important; border: 1px solid #fecdd3; }
+            .kk-auth-error.hidden { display: none !important; }
+        }
     </style>
 </head>
 <body class="h-screen flex overflow-hidden select-none text-slate-800">
@@ -402,43 +507,59 @@
     <!-- ===================================================================== -->
     <!-- LOCK SCREEN / AUTENTIKASI KASIR & OWNER (TAHAP 6)                     -->
     <!-- ===================================================================== -->
-    <div id="auth-lock-screen" class="fixed inset-0 z-50 bg-[#edf5f0] flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-[#dce9e1] space-y-6">
-            <div class="flex items-center gap-3">
-                <svg viewBox="0 0 40 40" class="w-11 h-11 shrink-0 drop-shadow-2xs">
+    <div id="auth-lock-screen" class="kk-auth">
+        <div class="kk-auth-card">
+            <div class="kk-auth-top">
+                <div class="kk-auth-brand">
+                    <svg viewBox="0 0 40 40" style="width:44px;height:44px;flex-shrink:0">
                     <rect x="1" y="1" width="38" height="38" rx="10" fill="#52CE46"/>
                     <g transform="rotate(-8 20 20)">
                         <path d="M21.8 9.5V12.1C24.3 12.5 26.2 13.8 26.9 15.8L23.7 17.1C23.1 15.8 21.9 15.1 20.3 15.1C18.5 15.1 17.4 15.9 17.4 17.1C17.4 18.3 18.6 18.9 21.1 19.5C24.7 20.3 27.1 21.7 27.1 24.9C27.1 27.7 25.1 29.6 22.1 30.2V32.8H18.9V30.2C16.1 29.8 14.1 28.3 13.2 26.1L16.5 24.7C17.2 26.2 18.6 27.1 20.5 27.1C22.5 27.1 23.6 26.2 23.6 25C23.6 23.7 22.4 23.1 19.8 22.5C16.3 21.7 13.9 20.3 13.9 17.2C13.9 14.6 15.8 12.7 18.6 12.1V9.5H21.8Z" fill="#FFFFFF"/>
                     </g>
                 </svg>
-                <div>
-                    <h2 class="font-extrabold text-xl text-slate-900 tracking-tight">Kasir Kami POS V2</h2>
-                    <p class="text-xs text-slate-500">Pilih profil operator & masukkan PIN akses</p>
+                    <div style="min-width:0">
+                        <h2 id="login-store-name">Kasir Kami</h2>
+                        <p>Point of Sale V2</p>
+                    </div>
                 </div>
+                <div class="kk-auth-clock"><b id="login-clock">--:--</b><span id="login-date">&nbsp;</span></div>
             </div>
 
-            <div class="space-y-3 text-xs">
-                <div>
-                    <label class="block font-semibold text-slate-700 mb-1.5">Pilih Akun Operator</label>
-                    <select id="auth-user-select" onchange="updateAuthHint()" class="w-full px-3.5 py-2.5 bg-[#f8fcf9] border border-[#dce9e1] rounded-xl font-semibold text-slate-800 focus:outline-none focus:border-[#0b6e31]">
-                        <option value="owner">Owner / Admin Toko (Akses Penuh)</option>
-                        <option value="cashier">Kasir Shift Pagi (Operasional POS)</option>
-                    </select>
-                </div>
+            <div class="kk-auth-greet" id="login-greeting">Selamat datang</div>
+            <p class="kk-auth-sub" id="auth-pin-hint">Pilih akun lalu masukkan PIN Anda.</p>
 
-                <div>
-                    <label class="block font-semibold text-slate-700 mb-1.5">PIN Akses (6 Digit)</label>
-                    <input type="password" id="auth-pin-input" maxlength="6" inputmode="numeric" onkeyup="if(event.key==='Enter') submitAuthLogin()"
-                        placeholder="••••••" class="w-full px-4 py-3 bg-[#f8fcf9] border border-[#dce9e1] rounded-xl text-center font-mono text-lg font-extrabold tracking-[0.4em] text-slate-900 focus:outline-none focus:border-[#0b6e31]">
-                    <p id="auth-pin-hint" class="text-[11px] text-slate-400 mt-1.5">Default PIN Owner: <span class="font-mono font-bold text-[#0b6e31]">123456</span> • Kasir: <span class="font-mono font-bold text-[#0b6e31]">111222</span></p>
-                </div>
-
-                <p id="auth-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl border border-rose-200"></p>
+            <select id="auth-user-select" onchange="setAuthRole(this.value)" style="display:none" aria-hidden="true" tabindex="-1">
+                <option value="owner">Owner / Admin</option>
+                <option value="cashier">Kasir</option>
+            </select>
+            <div class="kk-role-seg" role="tablist" aria-label="Pilih akun">
+                <button type="button" class="kk-role-btn active" id="role-btn-owner" onclick="setAuthRole('owner')"><i data-lucide="shield-check" class="w-4 h-4"></i><span>Owner</span></button>
+                <button type="button" class="kk-role-btn" id="role-btn-cashier" onclick="setAuthRole('cashier')"><i data-lucide="user-round" class="w-4 h-4"></i><span>Kasir</span></button>
             </div>
 
-            <button type="button" onclick="submitAuthLogin()" class="btn-anim btn-shine btn-ripple w-full py-3.5 bg-[#0b6e31] hover:bg-[#085525] text-white font-bold text-xs rounded-xl shadow-md">
-                Buka Sesi Kasir
-            </button>
+            <input type="password" id="auth-pin-input" maxlength="6" readonly tabindex="-1" inputmode="none" autocomplete="off"
+                style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
+            <div class="kk-pin-dots" id="pin-dots" aria-label="Indikator PIN">
+                <span class="kk-pin-dot"></span><span class="kk-pin-dot"></span><span class="kk-pin-dot"></span><span class="kk-pin-dot"></span><span class="kk-pin-dot"></span><span class="kk-pin-dot"></span>
+            </div>
+            <p id="auth-error-msg" class="kk-auth-error hidden" role="alert"></p>
+
+            <div class="kk-keypad">
+                <button type="button" class="kk-key" onclick="pinKey('1')">1</button>
+                <button type="button" class="kk-key" onclick="pinKey('2')">2</button>
+                <button type="button" class="kk-key" onclick="pinKey('3')">3</button>
+                <button type="button" class="kk-key" onclick="pinKey('4')">4</button>
+                <button type="button" class="kk-key" onclick="pinKey('5')">5</button>
+                <button type="button" class="kk-key" onclick="pinKey('6')">6</button>
+                <button type="button" class="kk-key" onclick="pinKey('7')">7</button>
+                <button type="button" class="kk-key" onclick="pinKey('8')">8</button>
+                <button type="button" class="kk-key" onclick="pinKey('9')">9</button>
+                <button type="button" class="kk-key alt" onclick="pinClear()" aria-label="Hapus semua">Hapus</button>
+                <button type="button" class="kk-key" onclick="pinKey('0')">0</button>
+                <button type="button" class="kk-key go" onclick="submitAuthLogin()" aria-label="Masuk"><i data-lucide="log-in" class="w-5 h-5"></i></button>
+            </div>
+            <p class="kk-auth-hint">Tekan <b>Masuk</b> setelah PIN diisi. Lupa PIN? Hubungi Owner toko.</p>
+            <div class="kk-auth-foot"><i></i><span id="login-net-text">Data tersimpan aman di perangkat ini</span></div>
         </div>
     </div>
 
@@ -526,6 +647,12 @@
                 class="sidebar-footer-btn hidden w-full py-2 px-4 bg-[#dff3e6] hover:bg-[#cdecd8] text-[#0b6e31] text-xs font-semibold rounded-full flex items-center gap-2.5 transition">
                 <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
                 <span class="sidebar-label truncate">Install PWA</span>
+            </button>
+
+            <button onclick="openShiftModal()" title="Tutup Shift & Rekap Kas"
+                class="sidebar-footer-btn kk-hover-green w-full py-2 px-4 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full flex items-center gap-2.5 transition">
+                <i data-lucide="calculator" class="w-4 h-4 shrink-0"></i>
+                <span class="sidebar-label truncate">Tutup Shift</span>
             </button>
 
             <button onclick="lockCashierSession()" title="Kunci Layar / Ganti Operator"
@@ -779,15 +906,19 @@
                             <p class="text-[11px] text-slate-400">Validasi stok &amp; total otomatis</p>
                         </div>
                     </div>
-                    <button type="button" onclick="clearCart()" class="btn-anim btn-ripple btn-ripple-dark text-xs text-rose-600 hover:bg-rose-50 font-medium px-2.5 py-1.5 rounded-lg flex items-center gap-1">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" class="kk-chipbtn" onclick="holdCurrentOrder()" title="Tunda pesanan ini"><i data-lucide="pause" class="w-3.5 h-3.5"></i><span>Tunda</span></button>
+                        <button type="button" class="kk-chipbtn" onclick="openHeldOrders()" title="Lihat pesanan tertunda"><i data-lucide="clock-3" class="w-3.5 h-3.5"></i><span class="kk-badge zero" id="held-count-badge">0</span></button>
+                        <button type="button" onclick="clearCart()" class="btn-anim btn-ripple btn-ripple-dark text-xs text-rose-600 hover:bg-rose-50 font-medium px-2.5 py-1.5 rounded-lg flex items-center gap-1">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                         <span>Reset</span>
                     </button>
+                    </div>
                 </div>
 
                 <div class="px-5 py-2.5 bg-[#f7fbf9] border-b border-[#edf3ef] flex items-center gap-2 shrink-0">
                     <i data-lucide="user" class="w-4 h-4 text-[#0b6e31]"></i>
-                    <input type="text" id="customer-name" maxlength="80" placeholder="Nama Pelanggan / No. Antrian (Opsional)"
+                    <input type="text" id="customer-name" list="customer-suggestions" autocomplete="off" maxlength="80" placeholder="Nama Pelanggan / No. Antrian (Opsional)"
                         class="w-full bg-transparent text-xs text-slate-700 placeholder-slate-400 focus:outline-none">
                 </div>
 
@@ -2214,16 +2345,85 @@
         // 3. SISTEM AUTENTIKASI & HAK AKSES RBAC (TAHAP 6)
         let currentAuthRole = sessionStorage.getItem('kk_auth_role') || '';
 
+
+        // ===== LOGIN: KEYPAD PIN, JAM, SAPAAN =====
+        function syncPinDots() {
+            const val = document.getElementById('auth-pin-input')?.value || '';
+            document.querySelectorAll('#pin-dots .kk-pin-dot').forEach((d, i) => d.classList.toggle('on', i < val.length));
+        }
+        function pinKey(d) {
+            const el = document.getElementById('auth-pin-input');
+            if (!el || el.value.length >= 6) return;
+            if (Date.now() < loginLockedUntil) { submitAuthLogin(); return; }
+            el.value += d;
+            syncPinDots();
+            try { navigator.vibrate && navigator.vibrate(8); } catch (e) {}
+            if (el.value.length === 6) setTimeout(submitAuthLogin, 120);
+        }
+        function pinBackspace() {
+            const el = document.getElementById('auth-pin-input');
+            if (!el) return;
+            el.value = el.value.slice(0, -1);
+            syncPinDots();
+        }
+        function pinClear() {
+            const el = document.getElementById('auth-pin-input');
+            if (el) el.value = '';
+            syncPinDots();
+        }
+        function setAuthRole(role) {
+            const sel = document.getElementById('auth-user-select');
+            if (sel) sel.value = role;
+            ['owner', 'cashier'].forEach(r => document.getElementById('role-btn-' + r)?.classList.toggle('active', r === role));
+            pinClear();
+            const err = document.getElementById('auth-error-msg');
+            if (err) err.classList.add('hidden');
+            updateAuthHint();
+        }
         function updateAuthHint() {
             const role = document.getElementById('auth-user-select')?.value || 'owner';
             const hintEl = document.getElementById('auth-pin-hint');
             if (!hintEl) return;
-            if (role === 'owner') {
-                hintEl.innerHTML = `Mode Owner: Akses penuh ke kasir, void transaksi, laporan keuangan & inventaris.`;
-            } else {
-                hintEl.innerHTML = `Mode Kasir: Akses operasional kasir POS, cetak custom, & cek stok.`;
-            }
+            hintEl.textContent = role === 'owner'
+                ? 'Akses penuh: kasir, void, laporan, stok & pengaturan.'
+                : 'Akses operasional: kasir POS, cetak custom & cek stok.';
         }
+        function refreshLoginUI() {
+            const now = new Date();
+            const h = now.getHours();
+            const greet = h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam';
+            const g = document.getElementById('login-greeting'); if (g) g.textContent = greet + ' 👋';
+            const c = document.getElementById('login-clock'); if (c) c.textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':');
+            const d = document.getElementById('login-date'); if (d) d.textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short' });
+            const n = document.getElementById('login-store-name'); if (n && storeSettings.storeName) n.textContent = storeSettings.storeName;
+            const t = document.getElementById('login-net-text'); if (t) t.textContent = navigator.onLine ? 'Online • data tersimpan aman di perangkat' : 'Offline • semua fitur tetap berjalan';
+        }
+        let lockCountdownTimer = null;
+        function startLockCountdown() {
+            clearInterval(lockCountdownTimer);
+            const errEl = document.getElementById('auth-error-msg');
+            const tick = () => {
+                const left = Math.ceil((loginLockedUntil - Date.now()) / 1000);
+                if (left <= 0) { clearInterval(lockCountdownTimer); if (errEl) errEl.classList.add('hidden'); return; }
+                if (errEl) { errEl.textContent = `Terlalu banyak percobaan. Coba lagi dalam ${left} detik.`; errEl.classList.remove('hidden'); }
+            };
+            tick();
+            lockCountdownTimer = setInterval(tick, 1000);
+        }
+        function shakePinDots() {
+            const box = document.getElementById('pin-dots');
+            if (!box) return;
+            box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+            try { navigator.vibrate && navigator.vibrate([40, 40, 40]); } catch (e) {}
+        }
+        document.addEventListener('keydown', (e) => {
+            const lock = document.getElementById('auth-lock-screen');
+            if (!lock || lock.classList.contains('hidden')) return;
+            if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pinKey(e.key); }
+            else if (e.key === 'Backspace') { e.preventDefault(); pinBackspace(); }
+            else if (e.key === 'Enter') { e.preventDefault(); submitAuthLogin(); }
+        });
+        setInterval(refreshLoginUI, 30000);
 
         async function submitAuthLogin() {
             const role = document.getElementById('auth-user-select')?.value || 'owner';
@@ -2232,25 +2432,23 @@
             const errEl = document.getElementById('auth-error-msg');
             const showErr = (msg) => { if (errEl) { errEl.textContent = msg; errEl.classList.remove('hidden'); } };
 
-            const now = Date.now();
-            if (now < loginLockedUntil) {
-                showErr(`Terlalu banyak percobaan. Coba lagi dalam ${Math.ceil((loginLockedUntil - now) / 1000)} detik.`);
-                return;
-            }
+            if (Date.now() < loginLockedUntil) { startLockCountdown(); pinClear(); shakePinDots(); return; }
+            if (!pinInput) { showErr('Masukkan PIN terlebih dahulu.'); shakePinDots(); return; }
 
             const hashed = await hashPin(pinInput);
             const expected = role === 'owner' ? storeSettings.ownerPinHash : storeSettings.cashierPinHash;
-            if (!pinInput || hashed !== expected) {
+            if (hashed !== expected) {
                 loginFails += 1;
                 logAudit('LOGIN_GAGAL', role);
+                pinClear();
+                shakePinDots();
                 if (loginFails >= 5) {
                     loginFails = 0;
                     loginLockedUntil = Date.now() + 60000;
-                    showErr('5 kali salah. Login dikunci selama 60 detik.');
+                    startLockCountdown();
                 } else {
-                    showErr(`PIN tidak valid! Sisa percobaan: ${5 - loginFails}.`);
+                    showErr(`PIN tidak valid. Sisa percobaan: ${5 - loginFails}.`);
                 }
-                if (pinEl) pinEl.value = '';
                 return;
             }
 
@@ -2258,12 +2456,229 @@
             if (errEl) errEl.classList.add('hidden');
             currentAuthRole = role;
             sessionStorage.setItem('kk_auth_role', role);
-            if (pinEl) pinEl.value = '';
+            pinClear();
             document.getElementById('auth-lock-screen').classList.add('hidden');
             applyRolePermissions();
             logAudit('LOGIN', role);
             showToast(`Login berhasil sebagai ${role === 'owner' ? 'Owner / Admin' : 'Kasir Operasional'}`);
             postLoginChecks();
+        }
+
+        // ===== FITUR BARU: TUNDA PESANAN =====
+        let heldOrders = safeLoad('kk_held_orders', []);
+        function saveHeldOrders() {
+            try { localStorage.setItem('kk_held_orders', JSON.stringify(heldOrders)); } catch (e) {}
+            updateHeldBadge();
+        }
+        function updateHeldBadge() {
+            const b = document.getElementById('held-count-badge');
+            if (!b) return;
+            b.textContent = heldOrders.length;
+            b.classList.toggle('zero', heldOrders.length === 0);
+        }
+        function openKkModal(id) { document.getElementById(id)?.classList.add('open'); if (window.lucide) lucide.createIcons(); }
+        function closeKkModal(id) { document.getElementById(id)?.classList.remove('open'); }
+
+        function holdCurrentOrder() {
+            if (!cart || cart.length === 0) { showToast('Keranjang kosong, tidak ada yang ditunda.', 'error'); return; }
+            const customer = (document.getElementById('customer-name')?.value || '').trim();
+            const discount = Number(document.getElementById('discount-input')?.value) || 0;
+            const total = cart.reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 0), 0);
+            heldOrders.unshift({
+                id: 'HLD-' + Date.now(),
+                ts: Date.now(),
+                customer,
+                discount,
+                total,
+                items: JSON.parse(JSON.stringify(cart))
+            });
+            if (heldOrders.length > 30) heldOrders.length = 30;
+            saveHeldOrders();
+            logAudit('TUNDA', customer || `${cart.length} item`);
+            clearCart();
+            document.getElementById('cart-panel')?.classList.add('translate-y-full');
+            showToast('Pesanan ditunda. Buka "Tertunda" untuk memanggilnya lagi.');
+        }
+        function renderHeldOrders() {
+            const box = document.getElementById('held-orders-list');
+            if (!box) return;
+            if (heldOrders.length === 0) {
+                box.innerHTML = '<div class="kk-empty">Belum ada pesanan tertunda.<br>Gunakan tombol <b>Tunda</b> di keranjang saat pelanggan belum jadi membayar.</div>';
+                return;
+            }
+            box.innerHTML = heldOrders.map(h => {
+                const qty = h.items.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+                const time = new Date(h.ts).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':');
+                return `<div class="kk-held-item">
+                    <div style="min-width:0">
+                        <h4>${escapeHTML(h.customer || 'Tanpa nama')} • ${formatRupiah(h.total)}</h4>
+                        <p>${h.items.length} jenis, ${qty} pcs • ditunda ${time}</p>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-shrink:0">
+                        <button type="button" class="kk-mini" style="background:#0b6e31;color:#fff" onclick="resumeHeldOrder('${escapeHTML(h.id)}')">Panggil</button>
+                        <button type="button" class="kk-mini" style="background:#fff1f2;color:#be123c" onclick="deleteHeldOrder('${escapeHTML(h.id)}')">Hapus</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        function openHeldOrders() { renderHeldOrders(); openKkModal('held-orders-modal'); }
+        function resumeHeldOrder(id) {
+            const h = heldOrders.find(x => x.id === id);
+            if (!h) return;
+            if (cart && cart.length > 0 && !window.confirm('Keranjang saat ini akan diganti dengan pesanan tertunda. Lanjutkan?')) return;
+            cart = h.items.filter(it => catalogData.some(c => c.id === it.id) || !(it.id in inventoryLedger));
+            if (document.getElementById('customer-name')) document.getElementById('customer-name').value = h.customer || '';
+            if (document.getElementById('discount-input')) document.getElementById('discount-input').value = h.discount || 0;
+            heldOrders = heldOrders.filter(x => x.id !== id);
+            saveHeldOrders();
+            updateCartUI();
+            closeKkModal('held-orders-modal');
+            logAudit('PANGGIL_TUNDA', h.customer || id);
+            showToast('Pesanan dipanggil kembali ke keranjang');
+        }
+        function deleteHeldOrder(id) {
+            if (!window.confirm('Hapus pesanan tertunda ini?')) return;
+            heldOrders = heldOrders.filter(x => x.id !== id);
+            saveHeldOrders();
+            renderHeldOrders();
+        }
+
+        // ===== FITUR BARU: TUTUP SHIFT / REKAP KAS =====
+        let shiftHistory = safeLoad('kk_shift_history', []);
+        function getShiftStart() {
+            const t = Number(localStorage.getItem('kk_last_shift_close') || 0);
+            if (t) return t;
+            const d = new Date(); d.setHours(0, 0, 0, 0);
+            return d.getTime();
+        }
+        function computeShiftSummary() {
+            const start = getShiftStart();
+            const inWin = transactions.filter(t => (Number(t.timestamp) || 0) >= start);
+            const paid = inWin.filter(t => t.status !== 'voided');
+            const voided = inWin.filter(t => t.status === 'voided');
+            const sum = (arr, f) => arr.reduce((s, x) => s + (Number(f(x)) || 0), 0);
+            const methods = {};
+            paid.forEach(t => {
+                const k = String(t.method || 'Lainnya');
+                methods[k] = methods[k] || { count: 0, total: 0 };
+                methods[k].count += 1; methods[k].total += Number(t.total) || 0;
+            });
+            const cashSales = sum(paid.filter(t => String(t.method).includes('Tunai')), t => t.total);
+            const expenses = sum(operationalExpenses.filter(e => (Number(e.timestamp) || 0) >= start), e => e.amount);
+            return {
+                start, count: paid.length, sales: sum(paid, t => t.total),
+                discount: sum(paid, t => t.discount), voidCount: voided.length, voidTotal: sum(voided, t => t.total),
+                methods, cashSales, expenses
+            };
+        }
+        function openShiftModal() {
+            const s = computeShiftSummary();
+            const fmtT = (ts) => new Date(ts).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).replace('.', ':');
+            const sub = document.getElementById('shift-period'); if (sub) sub.textContent = `${fmtT(s.start)} → sekarang`;
+            const grid = document.getElementById('shift-stats');
+            if (grid) grid.innerHTML = `
+                <div class="kk-stat accent"><span>Total Penjualan</span><b>${formatRupiah(s.sales)}</b></div>
+                <div class="kk-stat"><span>Jumlah Transaksi</span><b>${s.count}</b></div>
+                <div class="kk-stat"><span>Pengeluaran</span><b>${formatRupiah(s.expenses)}</b></div>
+                <div class="kk-stat"><span>Void / Batal</span><b>${s.voidCount}${s.voidTotal ? ' • ' + formatRupiah(s.voidTotal) : ''}</b></div>`;
+            const mBox = document.getElementById('shift-methods');
+            const entries = Object.entries(s.methods);
+            if (mBox) mBox.innerHTML = entries.length
+                ? entries.map(([k, v]) => `<div class="kk-row"><span>${escapeHTML(k)} <span style="color:#94a3b8">(${v.count}x)</span></span><b>${formatRupiah(v.total)}</b></div>`).join('')
+                : '<div class="kk-empty" style="padding:10px">Belum ada transaksi pada periode ini.</div>';
+            const last = shiftHistory[0];
+            const op = document.getElementById('shift-opening-cash');
+            if (op) op.value = last && Number.isFinite(last.counted) ? last.counted : '';
+            const cn = document.getElementById('shift-counted-cash'); if (cn) cn.value = '';
+            const hist = document.getElementById('shift-history');
+            if (hist) hist.innerHTML = shiftHistory.slice(0, 3).map(h => `<div class="kk-row"><span>${escapeHTML(fmtT(h.closedAt))} • ${escapeHTML(h.operator || '-')}</span><b>${formatRupiah(h.sales)}</b></div>`).join('') || '<div class="kk-empty" style="padding:8px">Belum ada riwayat tutup shift.</div>';
+            updateShiftReconcile();
+            openKkModal('shift-modal');
+        }
+        function updateShiftReconcile() {
+            const s = computeShiftSummary();
+            const opening = Math.max(0, Math.floor(Number(document.getElementById('shift-opening-cash')?.value) || 0));
+            const expected = opening + s.cashSales - s.expenses;
+            const exEl = document.getElementById('shift-expected'); if (exEl) exEl.textContent = formatRupiah(expected);
+            const cashEl = document.getElementById('shift-cash-sales'); if (cashEl) cashEl.textContent = formatRupiah(s.cashSales);
+            const rawCounted = document.getElementById('shift-counted-cash')?.value;
+            const diffEl = document.getElementById('shift-diff');
+            if (!diffEl) return;
+            if (rawCounted === '' || rawCounted === undefined) {
+                diffEl.className = 'kk-diff idle'; diffEl.textContent = 'Isi uang fisik di laci untuk melihat selisih';
+                return;
+            }
+            const diff = Math.floor(Number(rawCounted) || 0) - expected;
+            if (diff === 0) { diffEl.className = 'kk-diff ok'; diffEl.textContent = 'Kas sesuai (selisih Rp 0)'; }
+            else if (diff < 0) { diffEl.className = 'kk-diff minus'; diffEl.textContent = 'Kurang ' + formatRupiah(Math.abs(diff)); }
+            else { diffEl.className = 'kk-diff plus'; diffEl.textContent = 'Lebih ' + formatRupiah(diff); }
+        }
+        function buildShiftText() {
+            const s = computeShiftSummary();
+            const opening = Math.max(0, Math.floor(Number(document.getElementById('shift-opening-cash')?.value) || 0));
+            const counted = document.getElementById('shift-counted-cash')?.value;
+            const expected = opening + s.cashSales - s.expenses;
+            const fmt = (ts) => new Date(ts).toLocaleString('id-ID');
+            const lines = [
+                `REKAP SHIFT - ${storeSettings.storeName || 'Kasir Kami'}`,
+                `Operator : ${storeSettings.cashierName || '-'} (${currentAuthRole || '-'})`,
+                `Periode  : ${fmt(s.start)} s/d ${fmt(Date.now())}`,
+                '',
+                `Total penjualan : ${formatRupiah(s.sales)}`,
+                `Jumlah transaksi: ${s.count}`,
+                `Diskon          : ${formatRupiah(s.discount)}`,
+                `Void            : ${s.voidCount} (${formatRupiah(s.voidTotal)})`,
+                `Pengeluaran     : ${formatRupiah(s.expenses)}`,
+                '',
+                'Per metode bayar:'
+            ];
+            Object.entries(s.methods).forEach(([k, v]) => lines.push(`- ${k}: ${v.count}x = ${formatRupiah(v.total)}`));
+            lines.push('', `Modal awal laci : ${formatRupiah(opening)}`, `Penjualan tunai : ${formatRupiah(s.cashSales)}`, `Kas seharusnya  : ${formatRupiah(expected)}`);
+            if (counted !== '' && counted !== undefined) {
+                const c = Math.floor(Number(counted) || 0);
+                lines.push(`Uang di laci    : ${formatRupiah(c)}`, `Selisih         : ${formatRupiah(c - expected)}`);
+            }
+            return lines.join('\n');
+        }
+        async function shareShiftRecap() {
+            await saveOrShareFile(`rekap-shift-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.txt`, buildShiftText(), 'text/plain;charset=utf-8;');
+        }
+        function closeShiftAndLock() {
+            const rawCounted = document.getElementById('shift-counted-cash')?.value;
+            if (rawCounted === '' || rawCounted === undefined) { showToast('Isi uang fisik di laci sebelum menutup shift.', 'error'); return; }
+            if (!window.confirm('Tutup shift sekarang? Rekap akan disimpan dan layar dikunci.')) return;
+            const s = computeShiftSummary();
+            const opening = Math.max(0, Math.floor(Number(document.getElementById('shift-opening-cash')?.value) || 0));
+            const expected = opening + s.cashSales - s.expenses;
+            const counted = Math.floor(Number(rawCounted) || 0);
+            shiftHistory.unshift({
+                id: 'SHF-' + Date.now(), openedAt: s.start, closedAt: Date.now(),
+                operator: storeSettings.cashierName || currentAuthRole || '-',
+                sales: s.sales, count: s.count, expenses: s.expenses, cashSales: s.cashSales,
+                opening, expected, counted, diff: counted - expected
+            });
+            if (shiftHistory.length > 30) shiftHistory.length = 30;
+            try {
+                localStorage.setItem('kk_shift_history', JSON.stringify(shiftHistory));
+                localStorage.setItem('kk_last_shift_close', String(Date.now()));
+            } catch (e) {}
+            logAudit('TUTUP_SHIFT', `${formatRupiah(s.sales)} • selisih ${counted - expected}`);
+            closeKkModal('shift-modal');
+            showToast('Shift ditutup. Rekap tersimpan.');
+            lockCashierSession();
+        }
+
+        // ===== SARAN NAMA PELANGGAN =====
+        function refreshCustomerSuggestions() {
+            const dl = document.getElementById('customer-suggestions');
+            if (!dl) return;
+            const seen = new Set();
+            for (const t of transactions) {
+                const n = String(t.customer || '').trim();
+                if (n && n.length <= 40 && !/^antrian/i.test(n)) seen.add(n);
+                if (seen.size >= 30) break;
+            }
+            dl.innerHTML = Array.from(seen).map(n => `<option value="${escapeHTML(n)}"></option>`).join('');
         }
 
         function postLoginChecks() {
@@ -2282,7 +2697,9 @@
             sessionStorage.removeItem('kk_auth_role');
             logAudit('LOGOUT', '');
             document.getElementById('auth-lock-screen').classList.remove('hidden');
-            document.getElementById('auth-pin-input').focus();
+            pinClear();
+            refreshLoginUI();
+            updateAuthHint();
         }
 
         function applyRolePermissions() {
@@ -2428,6 +2845,10 @@
             (function () { const si = document.getElementById('search-input'); if (si && window.innerWidth < 640) si.placeholder = 'Cari layanan'; })();
             await migrateLegacyStorageToIndexedDB();
             await ensurePinHashes();
+            refreshLoginUI();
+            updateAuthHint();
+            updateHeldBadge();
+            refreshCustomerSuggestions();
             try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 
             if (currentAuthRole) {
@@ -3023,6 +3444,7 @@
             const cashierEl = document.getElementById('header-cashier-name');
             if (cashierEl) cashierEl.textContent = storeSettings.cashierName;
             applyRolePermissions();
+            refreshLoginUI();
 
             const sbName = document.getElementById('settings-sidebar-name');
             const sbRole = document.getElementById('settings-sidebar-role');
@@ -4111,6 +4533,7 @@
                 rebuildCatalogData();
                 updateHistoryBadge();
                 renderOverviewStats();
+                refreshCustomerSuggestions();
 
                 closePaymentModal();
                 const cartPanel = document.getElementById('cart-panel');
@@ -4306,5 +4729,49 @@
             }).join('');
         }
     </script>
+    <!-- MODAL: PESANAN TERTUNDA -->
+    <div id="held-orders-modal" class="kk-modal" onclick="if(event.target===this) closeKkModal('held-orders-modal')">
+        <div class="kk-modal-card">
+            <div class="kk-modal-head">
+                <div><h3>Pesanan Tertunda</h3><p>Panggil kembali saat pelanggan siap membayar.</p></div>
+                <button type="button" class="kk-x" onclick="closeKkModal('held-orders-modal')" aria-label="Tutup">✕</button>
+            </div>
+            <div id="held-orders-list"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: TUTUP SHIFT -->
+    <div id="shift-modal" class="kk-modal" onclick="if(event.target===this) closeKkModal('shift-modal')">
+        <div class="kk-modal-card">
+            <div class="kk-modal-head">
+                <div><h3>Tutup Shift &amp; Rekap Kas</h3><p id="shift-period">-</p></div>
+                <button type="button" class="kk-x" onclick="closeKkModal('shift-modal')" aria-label="Tutup">✕</button>
+            </div>
+            <div class="kk-stat-grid" id="shift-stats"></div>
+
+            <div class="kk-sec-title">Per metode pembayaran</div>
+            <div id="shift-methods"></div>
+
+            <div class="kk-sec-title">Cocokkan uang di laci</div>
+            <label class="kk-label" for="shift-opening-cash">Modal awal laci (Rp)</label>
+            <input type="number" inputmode="numeric" id="shift-opening-cash" class="kk-field" placeholder="0" oninput="updateShiftReconcile()">
+            <div class="kk-row" style="margin-top:8px"><span>Penjualan tunai</span><b id="shift-cash-sales">Rp 0</b></div>
+            <div class="kk-row"><span>Kas seharusnya (modal + tunai − pengeluaran)</span><b id="shift-expected">Rp 0</b></div>
+            <label class="kk-label" for="shift-counted-cash">Uang fisik di laci (hitung manual, Rp)</label>
+            <input type="number" inputmode="numeric" id="shift-counted-cash" class="kk-field" placeholder="Masukkan hasil hitung" oninput="updateShiftReconcile()">
+            <div id="shift-diff" class="kk-diff idle">Isi uang fisik di laci untuk melihat selisih</div>
+
+            <div class="kk-actions">
+                <button type="button" class="kk-btn ghost" onclick="shareShiftRecap()">Bagikan Rekap</button>
+                <button type="button" class="kk-btn primary" onclick="closeShiftAndLock()">Tutup Shift</button>
+            </div>
+
+            <div class="kk-sec-title">Riwayat tutup shift</div>
+            <div id="shift-history"></div>
+        </div>
+    </div>
+
+    <datalist id="customer-suggestions"></datalist>
+
 </body>
 </html>
