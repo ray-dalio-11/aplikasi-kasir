@@ -24,6 +24,9 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Hotfix layout sidebar (hapus kelas relative yang bentrok dengan fixed)
+        run: sed -i 's/md:translate-x-0 shrink-0 relative"/md:translate-x-0 shrink-0"/' www/index.html
+
       - name: Install dependencies
         run: npm install
 
