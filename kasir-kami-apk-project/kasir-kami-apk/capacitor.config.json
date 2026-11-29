@@ -1,0 +1,11 @@
+{
+  "appId": "id.kasirkami.pos",
+  "appName": "Kasir Kami",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
