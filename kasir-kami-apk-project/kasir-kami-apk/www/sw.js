@@ -1,5 +1,5 @@
-const CACHE = 'kasir-kami-pos-v2-final-2';
-const PRECACHE = ['./', './index.html','./assets/tailwind.css','./assets/fonts.css','./assets/lucide.min.js','./assets/qrcode.min.js'];
+const CACHE = 'kasir-kami-pos-v2-final-3';
+const PRECACHE = ['./', './index.html','./manifest.webmanifest','./assets/tailwind.css','./assets/fonts.css','./assets/icons/icon-192.png','./assets/icons/icon-512.png','./assets/lucide.min.js','./assets/qrcode.min.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE).catch(() => {})).then(() => self.skipWaiting()));
 });
