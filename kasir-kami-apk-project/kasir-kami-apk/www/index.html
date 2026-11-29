@@ -501,6 +501,378 @@
             .kk-auth-error.hidden { display: none !important; }
         }
     </style>
+
+    <!-- ===================================================================== -->
+    <!-- UI/UX REFRESH: penyempurnaan visual, kedalaman, dan transisi           -->
+    <!-- ===================================================================== -->
+    <style id="kk-ui-refresh">
+        :root {
+            --kk-brand: #0b6e31;
+            --kk-brand-strong: #085525;
+            --kk-line: #e2ece6;
+        }
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        #app-shell {
+            background:
+                radial-gradient(900px 420px at 12% -8%, #e2f4e8 0%, rgba(226, 244, 232, 0) 62%),
+                radial-gradient(760px 380px at 96% 4%, #e8f6ee 0%, rgba(232, 246, 238, 0) 58%),
+                #edf5f0;
+        }
+        body.dark-theme #app-shell {
+            background:
+                radial-gradient(900px 420px at 10% -10%, #12251c 0%, rgba(18, 37, 28, 0) 60%),
+                radial-gradient(720px 380px at 96% 0%, #102019 0%, rgba(16, 32, 25, 0) 55%),
+                #0b1410;
+        }
+
+        /* Transisi halus saat berpindah halaman */
+        @keyframes kkViewIn {
+            from { opacity: 0; transform: translateY(7px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        main[id^="view-"]:not(.hidden) {
+            animation: kkViewIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* Header lebih ringan & menyatu dengan latar */
+        header {
+            background-color: rgba(237, 245, 240, 0.86) !important;
+            -webkit-backdrop-filter: saturate(140%) blur(12px);
+            backdrop-filter: saturate(140%) blur(12px);
+        }
+        body.dark-theme header {
+            background-color: rgba(11, 20, 16, 0.88) !important;
+        }
+        #pos-search-bar {
+            border-radius: 15px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+        }
+        #pos-search-bar:focus-within {
+            box-shadow: 0 0 0 4px rgba(11, 110, 49, 0.1), 0 1px 2px rgba(15, 23, 42, 0.05);
+        }
+        #offline-status-pill {
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        #offline-status-pill:hover {
+            border-color: #bfe0cb;
+            box-shadow: 0 4px 12px -6px rgba(11, 110, 49, 0.45);
+        }
+
+        /* Sidebar: item aktif berkarakter, hover halus */
+        #left-sidebar {
+            background-image: linear-gradient(180deg, #ffffff 0%, #fbfefc 100%);
+        }
+        body.dark-theme #left-sidebar {
+            background-image: linear-gradient(180deg, #111f19 0%, #0e1a14 100%);
+        }
+        #left-sidebar .nav-item:not(.is-active):hover {
+            transform: translateX(2px);
+        }
+        body:not(.dark-theme) #left-sidebar .sidebar-footer-btn {
+            background-color: #f2f7f4;
+            color: #475569;
+        }
+        .nav-item.is-active {
+            background-image: linear-gradient(135deg, #0f8a3e 0%, #0b6e31 62%, #085525 100%) !important;
+            border-color: transparent;
+            box-shadow: 0 10px 22px -12px rgba(11, 110, 49, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+        .nav-item.is-active .sidebar-badge-pill {
+            background-color: rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+        }
+
+        /* Kartu & panel: radius lebih lembut, bayangan berlapis */
+        .alvonia-card {
+            border-radius: 20px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 14px 34px -26px rgba(11, 110, 49, 0.45);
+        }
+        #view-overview .alvonia-card {
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        #view-overview .alvonia-card:hover {
+            border-color: #d2e7db;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 22px 44px -30px rgba(11, 110, 49, 0.5);
+        }
+        .ov-hero-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f8a3e 0%, #0b6e31 45%, #064e23 100%);
+            box-shadow: 0 18px 40px -24px rgba(11, 110, 49, 0.9);
+        }
+        .ov-hero-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 45%);
+            pointer-events: none;
+        }
+        .ov-hero-card::after {
+            content: '';
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            right: -70px;
+            top: -90px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 68%);
+            pointer-events: none;
+        }
+        .ov-hero-card > * { position: relative; z-index: 1; }
+
+        /* Katalog produk */
+        .product-card-shappp {
+            border-radius: 18px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+        .product-thumb-box {
+            background-image: linear-gradient(155deg, #f7fbf9 0%, #eaf4ee 100%);
+        }
+        body.dark-theme .product-thumb-box {
+            background-image: linear-gradient(155deg, #162820 0%, #12211b 100%);
+        }
+        main[id^="view-"] h1 {
+            letter-spacing: -0.022em;
+        }
+
+        /* Keranjang */
+        #cart-panel {
+            box-shadow: 0 24px 60px -34px rgba(15, 23, 42, 0.5);
+        }
+        #cart-panel > div:first-child {
+            flex-wrap: wrap;
+            row-gap: 0.5rem;
+        }
+        #cart-panel > div:first-child h2 {
+            white-space: nowrap;
+        }
+        /* Desktop lebar: keranjang jadi panel samping (drawer di bawah 1280px) */
+        @media (min-width: 1280px) {
+            #view-pos { flex-direction: row; }
+            #cart-panel {
+                position: static;
+                inset: auto;
+                width: 380px;
+                transform: none;
+                border-radius: 18px;
+                box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 14px 34px -26px rgba(11, 110, 49, 0.45);
+            }
+            #cart-panel button[onclick="toggleMobileCart()"] { display: none !important; }
+            #mobile-cart-bar { display: none !important; }
+        }
+        @media (min-width: 1536px) {
+            #cart-panel { width: 400px; }
+        }
+        @media (min-width: 768px) and (max-width: 1279px) {
+            #mobile-cart-bar { bottom: 1.5rem; }
+        }
+        #cart-items > div {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        #cart-items > div:hover {
+            border-color: #bfe0cb !important;
+            box-shadow: 0 8px 18px -14px rgba(11, 110, 49, 0.6);
+        }
+        #btn-checkout:not(:disabled) {
+            background-image: linear-gradient(135deg, #0f8a3e 0%, #0b6e31 100%);
+            box-shadow: 0 12px 26px -14px rgba(11, 110, 49, 0.9);
+        }
+        #btn-checkout:not(:disabled):hover {
+            background-image: linear-gradient(135deg, #0b6e31 0%, #085525 100%);
+        }
+        #mobile-cart-bar {
+            background-image: linear-gradient(135deg, #0f8a3e 0%, #0b6e31 100%);
+            box-shadow: 0 16px 30px -16px rgba(11, 110, 49, 0.9);
+        }
+
+        /* Navigasi bawah mobile */
+        #bottom-tab-bar {
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+            box-shadow: 0 -12px 30px -22px rgba(15, 23, 42, 0.6);
+        }
+        .btab-item.is-active {
+            background-image: linear-gradient(135deg, #e9f8ef 0%, #d5f0df 100%) !important;
+            box-shadow: 0 6px 14px -10px rgba(11, 110, 49, 0.8);
+        }
+        .btab-item.is-active svg {
+            stroke-width: 2.4;
+        }
+        body.dark-theme .btab-item.is-active {
+            background-image: linear-gradient(135deg, #1b3a2b 0%, #163224 100%) !important;
+            color: #6ee7a0 !important;
+        }
+
+        /* Toast: masuk halus dengan ikon status */
+        @keyframes kkToastIn {
+            from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        #toast-container {
+            left: 17rem;
+            bottom: 6.5rem;
+            max-width: calc(100vw - 18rem);
+        }
+        @media (min-width: 768px) and (max-width: 1279px) {
+            #toast-container { left: 16rem; max-width: calc(100vw - 17rem); }
+        }
+        @media (min-width: 1280px) {
+            #toast-container { bottom: 1.5rem; }
+        }
+        #toast-container > * {
+            animation: kkToastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+            border-radius: 14px;
+            box-shadow: 0 16px 34px -18px rgba(15, 23, 42, 0.55);
+        }
+        #toast-container .kk-toast-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.9;
+        }
+
+        /* Modal & form */
+        #payment-modal > div,
+        #receipt-modal > div,
+        #scanner-sim-modal > div {
+            border-radius: 26px;
+            box-shadow: 0 30px 80px -30px rgba(15, 23, 42, 0.65);
+        }
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid rgba(11, 110, 49, 0.55);
+            outline-offset: 2px;
+        }
+        input[type="checkbox"],
+        input[type="radio"] {
+            accent-color: #0b6e31;
+        }
+
+        /* Scrollbar lebih rapi */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: #c3d8cb; }
+        ::-webkit-scrollbar-thumb:hover { background: #0b6e31; }
+
+        /* ---- Perbaikan mode gelap: kontras & permukaan ---- */
+        body.dark-theme header .bg-white {
+            background-color: #111f19 !important;
+            border-color: #1e352b !important;
+        }
+        body.dark-theme #header-view-context {
+            background-color: transparent !important;
+            border-color: transparent !important;
+        }
+        body.dark-theme #btn-search-submit {
+            background-color: #0b6e31 !important;
+            border-color: #0b6e31 !important;
+            color: #ffffff !important;
+        }
+        body.dark-theme .cat-pill-btn:not([class*="bg-[#0b6e31]"]) {
+            background-color: #14261e;
+            border-color: #26463a;
+            color: #cbd5e1;
+        }
+        body.dark-theme #left-sidebar .sidebar-footer-btn {
+            background-color: #16261f;
+            color: #cbd5e1;
+        }
+        body.dark-theme #left-sidebar .theme-switch-expanded > div {
+            background-color: #0f1d17;
+            border-color: #1e352b;
+        }
+        body.dark-theme #sidebar-collapse-btn {
+            background-color: #16261f;
+            border-color: #26463a;
+            color: #cbd5e1;
+        }
+        body.dark-theme #cart-items .bg-white {
+            background-color: #162820 !important;
+            border-color: #26463a !important;
+        }
+        body.dark-theme #cart-panel .bg-slate-100 {
+            background-color: #162820;
+            color: #cbd5e1;
+        }
+        body.dark-theme #discount-input {
+            background-color: #162820;
+            border-color: #26463a;
+            color: #f1f5f9;
+        }
+        #cart-items input {
+            background-color: transparent;
+            border: 0;
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+        #cart-items input::-webkit-outer-spin-button,
+        #cart-items input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        body.dark-theme #cart-items input {
+            color: #f1f5f9;
+        }
+        body.dark-theme #cart-panel .text-slate-700,
+        body.dark-theme .alvonia-card .text-slate-700 {
+            color: #cbd5e1;
+        }
+        body.dark-theme #btn-refresh-catalog,
+        body.dark-theme #view-pos button[onclick^="openCustomItemModal"],
+        body.dark-theme #view-pos button[onclick^="toggleCatalogFilterSidebar"],
+        body.dark-theme .finish-pill-btn {
+            background-color: #14261e !important;
+            border-color: #26463a !important;
+            color: #cbd5e1 !important;
+        }
+        body.dark-theme .product-price,
+        body.dark-theme .cart-line-total,
+        body.dark-theme #grand-total-text,
+        body.dark-theme #ov-net-profit,
+        body.dark-theme #history-total-omzet {
+            color: #6ee7a0 !important;
+        }
+        #toast-container > * {
+            max-width: 380px;
+        }
+        body.dark-theme #cart-panel > div:first-child button[onclick="clearCart()"] {
+            border-color: #4c1d24;
+        }
+
+        /* Mobile: baris filter jadi 2 baris agar tidak terpotong */
+        @media (max-width: 767px) {
+            #toast-container {
+                max-width: none;
+            }
+            #view-pos > section > div:nth-child(2) > div:last-child {
+                display: grid;
+                grid-template-columns: auto 1fr;
+                gap: 8px;
+                width: 100%;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            #view-pos > section > div:nth-child(2) > div:last-child > * {
+                width: 100%;
+            }
+            #view-pos > section > div:nth-child(2) > div:last-child > select:last-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+    </style>
 </head>
 <body class="h-screen flex overflow-hidden select-none text-slate-800">
 
@@ -592,7 +964,7 @@
             <!-- Main Navigation Menu Items -->
             <nav class="px-3 mt-4 space-y-1.5">
                 <button onclick="switchMainView('pos')" id="nav-pos" title="Kasir POS"
-                    class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm font-semibold bg-[#0b6e31] text-white shadow-sm transition">
+                    class="nav-item is-active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm font-semibold bg-[#0b6e31] text-white shadow-sm transition">
                     <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
                     <span class="sidebar-label whitespace-nowrap">Kasir POS</span>
                 </button>
@@ -694,6 +1066,15 @@
                 <button onclick="toggleLeftSidebar()" class="btn-anim btn-ripple btn-ripple-dark md:hidden p-2.5 bg-white border border-[#e0ebe4] rounded-xl text-slate-700 shadow-xs shrink-0">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
+                <div id="header-view-context" class="hidden items-center gap-2.5 min-w-0 flex-1">
+                    <div class="w-9 h-9 rounded-xl bg-[#dff3e6] text-[#0b6e31] flex items-center justify-center shrink-0">
+                        <i id="header-view-icon" data-lucide="layout-grid" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p id="header-view-title" class="text-sm font-extrabold text-slate-900 truncate leading-tight">Kasir POS</p>
+                        <p id="header-view-subtitle" class="text-[10px] text-slate-400 truncate">Transaksi &amp; katalog layanan</p>
+                    </div>
+                </div>
                 <div id="pos-search-skeleton" class="hidden flex-1 items-center gap-2 bg-white border border-[#dce9e1] rounded-xl p-1.5 shadow-2xs">
                     <div class="hidden sm:block w-36 h-7 rounded-lg skeleton-shimmer shrink-0"></div>
                     <div class="flex-1 h-7 rounded-lg skeleton-shimmer"></div>
@@ -715,7 +1096,7 @@
                             <i data-lucide="x" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
-                    <button type="button" onclick="refreshCatalogWithShimmer()" class="btn-anim btn-shine btn-ripple px-4 py-1.5 bg-[#0b6e31] hover:bg-[#085525] text-white text-xs font-semibold rounded-lg shadow-xs shrink-0 flex items-center gap-1.5">
+                    <button type="button" id="btn-search-submit" onclick="refreshCatalogWithShimmer()" class="btn-anim btn-shine btn-ripple px-4 py-1.5 bg-[#0b6e31] hover:bg-[#085525] text-white text-xs font-semibold rounded-lg shadow-xs shrink-0 flex items-center gap-1.5">
                         <i data-lucide="search" class="w-3.5 h-3.5"></i>
                         <span>Cari</span>
                     </button>
@@ -749,7 +1130,7 @@
         <!-- ================================================================= -->
         <!-- VIEW 1: POS WORKSPACE                                             -->
         <!-- ================================================================= -->
-        <main id="view-pos" class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden px-4 lg:px-6 pb-20 md:pb-4 pt-3 gap-5 relative">
+        <main id="view-pos" class="flex-1 min-h-0 flex flex-col xl:flex-row overflow-hidden px-4 lg:px-6 pb-20 md:pb-4 pt-3 gap-5 relative">
             <section class="flex-1 flex flex-col h-full min-h-0 overflow-hidden min-w-0">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3 shrink-0">
                     <div>
@@ -783,7 +1164,7 @@
 
                 <!-- Baris Kontrol Kategori -->
                 <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3 shrink-0">
-                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    <div class="flex flex-wrap items-center gap-1.5 overflow-x-auto pb-1">
                         <button type="button" data-cat="all" onclick="setCategory('all', this)"
                             class="btn-anim btn-ripple cat-pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0b6e31] text-white shadow-2xs whitespace-nowrap">
                             Semua Layanan
@@ -892,10 +1273,10 @@
             </section>
 
             <!-- KANAN: Keranjang Kasir -->
-            <aside id="cart-panel" class="fixed inset-x-0 top-0 bottom-16 md:bottom-0 lg:inset-auto lg:static lg:w-[370px] xl:w-[400px] bg-white lg:rounded-2xl border border-[#e0ebe4] flex flex-col z-30 transform translate-y-full lg:translate-y-0 transition-transform duration-300 ease-in-out shadow-xl lg:shadow-sm shrink-0 overflow-hidden">
+            <aside id="cart-panel" class="fixed inset-x-0 top-0 bottom-16 md:bottom-0 xl:inset-auto xl:static xl:w-[380px] 2xl:w-[400px] bg-white xl:rounded-2xl border border-[#e0ebe4] flex flex-col z-30 transform translate-y-full xl:translate-y-0 transition-transform duration-300 ease-in-out shadow-xl xl:shadow-sm shrink-0 overflow-hidden">
                 <div class="px-5 py-4 border-b border-[#edf3ef] flex items-center justify-between shrink-0">
                     <div class="flex items-center gap-2.5">
-                        <button type="button" onclick="toggleMobileCart()" class="btn-anim lg:hidden p-1.5 bg-slate-100 rounded-lg text-slate-700">
+                        <button type="button" onclick="toggleMobileCart()" class="btn-anim xl:hidden p-1.5 bg-slate-100 rounded-lg text-slate-700">
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>
                         </button>
                         <div id="cart-header-icon" class="w-8 h-8 rounded-xl bg-[#dff3e6] text-[#0b6e31] flex items-center justify-center">
@@ -954,7 +1335,7 @@
                 </div>
             </aside>
 
-            <div id="mobile-cart-bar" onclick="toggleMobileCart()" class="lg:hidden fixed bottom-20 left-4 right-4 bg-[#0b6e31] text-white p-3 rounded-2xl shadow-xl flex items-center justify-between z-20 cursor-pointer">
+            <div id="mobile-cart-bar" onclick="toggleMobileCart()" class="xl:hidden fixed bottom-20 md:bottom-6 left-4 right-4 bg-[#0b6e31] text-white p-3 rounded-2xl shadow-xl flex items-center justify-between z-20 cursor-pointer">
                 <div class="flex items-center gap-3">
                     <div class="bg-white/20 px-2.5 py-1 rounded-lg font-bold text-sm" id="mobile-badge">0</div>
                     <div>
@@ -1027,7 +1408,7 @@
                     <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Laporan Keuangan &amp; Performa</h1>
                     <p class="text-xs text-slate-500 mt-0.5">Akuntansi nyata (Omzet, HPP Bahan, Pengeluaran Operasional, Laba Bersih) • <span id="overview-date-label" class="font-medium text-slate-700">Hari Ini</span></p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
                     <select id="ov-period-select" onchange="renderOverviewStats()"
                         class="ov-period-select bg-white border border-[#dce9e1] px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#0b6e31]">
                         <option value="today" selected>Hari Ini</option>
@@ -1036,7 +1417,7 @@
                         <option value="all">Semua Waktu</option>
                     </select>
                     <button type="button" onclick="exportOverviewReport()" title="Unduh Laporan CSV"
-                        class="ov-arrow-btn px-3 py-2 bg-white border border-[#dce9e1] hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-700 transition flex items-center gap-1.5">
+                        class="ov-arrow-btn px-3 py-2 bg-white border border-[#dce9e1] hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
                         <i data-lucide="download" class="w-4 h-4 text-[#0b6e31]"></i>
                         <span>Ekspor CSV</span>
                     </button>
@@ -1046,7 +1427,7 @@
             <!-- Bento Grid Atas: 4 Kartu KPI Keuangan Nyata -->
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
                 <div class="xl:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="rounded-2xl bg-gradient-to-br from-[#0b6e31] to-[#064e23] text-white p-5 flex flex-col justify-between shadow-md">
+                    <div class="ov-hero-card rounded-2xl bg-gradient-to-br from-[#0b6e31] to-[#064e23] text-white p-5 flex flex-col justify-between shadow-md">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-medium text-emerald-100">Omzet Bersih (Net Sales)</span>
                             <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">
@@ -2053,7 +2434,7 @@
         </div>
     </div>
 
-    <div id="toast-container" class="fixed top-20 right-5 z-50 space-y-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed z-50 space-y-2 pointer-events-none flex flex-col items-start"></div>
 
     <!-- ===================================================================== -->
     <!-- JAVASCRIPT LOGIC: DB INDEXEDDB, AUTH, INVENTARIS, AKUNTANSI & PWA     -->
@@ -2974,11 +3355,14 @@
                 if (!container) return;
                 const toast = document.createElement('div');
                 const isError = type === 'error';
+                const iconName = isError ? 'alert-circle' : 'check-circle-2';
                 toast.className = `px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 transition-all duration-300 ${
                     isError ? 'bg-rose-600 text-white' : 'bg-[#0b6e31] text-white'
                 }`;
-                toast.textContent = String(message);
+                toast.innerHTML = `<span class="kk-toast-icon"><i data-lucide="${iconName}" class="w-4 h-4"></i></span><span>${escapeHTML(message)}</span>`;
+                while (container.children.length >= 3) container.firstElementChild.remove();
                 container.appendChild(toast);
+                if (window.lucide) lucide.createIcons();
                 setTimeout(() => {
                     toast.classList.add('opacity-0', 'translate-y-1');
                     setTimeout(() => toast.remove(), 300);
@@ -3750,7 +4134,7 @@
 
                         <div class="mt-2.5 pt-2 border-t border-[#f1f6f3]">
                             <div class="flex items-baseline gap-2">
-                                <span class="font-extrabold text-[15px] text-[#0b6e31] whitespace-nowrap">${formatRupiah(item.price)}</span>
+                                <span class="product-price font-extrabold text-[15px] text-[#0b6e31] whitespace-nowrap">${formatRupiah(item.price)}</span>
                                 ${item.originalPrice ? `<span class="text-[11px] text-slate-400 line-through whitespace-nowrap">${formatRupiah(item.originalPrice)}</span>` : ''}
                             </div>
                             <p class="text-[11px] text-slate-400 mt-0.5">Stok: ${item.stock.toLocaleString('id-ID')} • ${item.sold.toLocaleString('id-ID')} terjual</p>
@@ -3803,11 +4187,33 @@
             const views = ['pos', 'overview', 'history', 'inventory', 'settings', 'custom', 'products'];
             const inactiveClass = 'nav-item w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:bg-[#f2f9f5] hover:text-[#0b6e31] transition';
             const inactiveHistClass = 'nav-item w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:bg-[#f2f9f5] hover:text-[#0b6e31] transition';
-            const activeClass = 'nav-item w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#0b6e31] text-white shadow-sm transition';
-            const activeHistClass = 'nav-item w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-semibold bg-[#0b6e31] text-white shadow-sm transition';
+            const activeClass = 'nav-item is-active w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#0b6e31] text-white shadow-sm transition';
+            const activeHistClass = 'nav-item is-active w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-semibold bg-[#0b6e31] text-white shadow-sm transition';
 
             if (posSearchBar) {
                 posSearchBar.style.display = viewName === 'pos' ? 'flex' : 'none';
+            }
+
+            const viewMeta = {
+                pos: ['Kasir POS', 'Transaksi & katalog layanan', 'layout-grid'],
+                history: ['Riwayat Transaksi', 'Cari, cetak ulang, atau void transaksi', 'arrow-left-right'],
+                overview: ['Laporan Keuangan', 'Omzet, HPP, beban, dan laba bersih', 'bar-chart-2'],
+                inventory: ['Inventaris & HPP', 'Stok bahan dan biaya produksi', 'boxes'],
+                custom: ['Cetak Custom', 'Pesanan cetak khusus & jasa desain', 'file-plus-2'],
+                products: ['Kelola Produk', 'Foto, harga, dan stok katalog', 'image-plus'],
+                settings: ['Pengaturan', 'Akun, toko, struk, dan database', 'settings']
+            };
+            const viewCtx = document.getElementById('header-view-context');
+            const meta = viewMeta[viewName];
+            if (viewCtx && meta) {
+                const titleEl = document.getElementById('header-view-title');
+                const subEl = document.getElementById('header-view-subtitle');
+                const iconEl = document.getElementById('header-view-icon');
+                if (titleEl) titleEl.textContent = meta[0];
+                if (subEl) subEl.textContent = meta[1];
+                if (iconEl) iconEl.setAttribute('data-lucide', meta[2]);
+                viewCtx.classList.toggle('hidden', viewName === 'pos');
+                viewCtx.classList.toggle('flex', viewName !== 'pos');
             }
 
             views.forEach(v => {
@@ -3888,6 +4294,12 @@
             }
 
             if (storeSettings.toastEnabled !== false) showToast(`+1 ${product.name}`);
+        }
+
+        function removeCartItem(index) {
+            if (!cart[index]) return;
+            cart.splice(index, 1);
+            updateCartUI();
         }
 
         function updateItemQty(index, delta) {
@@ -3980,16 +4392,23 @@
                     <div class="flex-1 min-w-0">
                         <h4 class="font-semibold text-xs text-slate-800 truncate">${escapeHTML(item.name)}</h4>
                         <p class="text-[11px] text-slate-400 mt-0.5 whitespace-nowrap">${formatRupiah(item.price)} / ${escapeHTML(item.unit)}</p>
-                        <p class="text-xs font-bold text-[#0b6e31] mt-1 whitespace-nowrap">${formatRupiah(item.price * item.qty)}</p>
+                        <p class="cart-line-total text-xs font-bold text-[#0b6e31] mt-1 whitespace-nowrap">${formatRupiah(item.price * item.qty)}</p>
                     </div>
-                    <div class="flex items-center gap-1 bg-white border border-[#dce9e1] rounded-xl p-1 shrink-0">
-                        <button type="button" onclick="updateItemQty(${idx}, -1)" class="btn-anim w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-600 font-bold flex items-center justify-center">-</button>
-                        <input type="number" min="1" value="${Number(item.qty) || 1}" onchange="setItemQtyDirect(${idx}, this.value)" 
-                            class="w-10 text-center text-xs font-bold text-slate-800 focus:outline-none">
-                        <button type="button" onclick="updateItemQty(${idx}, 1)" class="btn-anim w-6 h-6 rounded-lg bg-[#dff3e6] hover:bg-[#cdecd8] text-[#0b6e31] font-bold flex items-center justify-center">+</button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="removeCartItem(${idx})" title="Hapus item dari keranjang"
+                            class="btn-anim w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <div class="flex items-center gap-1 bg-white border border-[#dce9e1] rounded-xl p-1">
+                            <button type="button" onclick="updateItemQty(${idx}, -1)" class="btn-anim w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-600 font-bold flex items-center justify-center">-</button>
+                            <input type="number" min="1" value="${Number(item.qty) || 1}" onchange="setItemQtyDirect(${idx}, this.value)" 
+                                class="w-10 text-center text-xs font-bold text-slate-800 focus:outline-none">
+                            <button type="button" onclick="updateItemQty(${idx}, 1)" class="btn-anim w-6 h-6 rounded-lg bg-[#dff3e6] hover:bg-[#cdecd8] text-[#0b6e31] font-bold flex items-center justify-center">+</button>
+                        </div>
                     </div>
                 </div>
             `).join('');
+            if (window.lucide) lucide.createIcons();
         }
 
         function toggleMobileCart() {
